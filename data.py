@@ -1,9 +1,4 @@
-# purpose of this file is to collect match data from the riot api
-# for a list of players defined in players.py
-# it's honestly very long but most of it is error handling and rate limiting
-# and the actual data collection logic is quite straightforward
-
-# currently my favourite movie is norbit so all the error messages are rasputia quotes
+# collects match data from the Riot API for the players listed in players.py
 
 import os
 import time
@@ -33,7 +28,7 @@ def timestamp():
     seconds = int(elapsed % 60)
     return f"[{hours:02d}:{minutes:02d}:{seconds:02d}]"
 
-# rate limiter to handle riot api limits, so i don't get banned
+# rate limiter to handle riot api limits, to stay within the allowed request rate
 
 class RateLimiter:
     def __init__(self, short_limit=20, short_window=1.0, long_limit=100, long_window=120.0):
@@ -78,8 +73,8 @@ class RateLimiter:
 class DataCollector:
     def __init__(self):
         self.api_key = os.getenv("RIOT_API_KEY")
-        self.region = 'europe'  # the region i'm playing on
-        self.platform_region = 'eun1'  # server in the region
+        self.region = 'europe'  # routing region
+        self.platform_region = 'eun1'  # game server (EUNE)
         self.csv_path = "match_data.csv"
         self.rejections = Counter()
         self.session = requests.Session()
@@ -103,7 +98,6 @@ class DataCollector:
             print(f"{timestamp()}   HELL TO THE NO! puuid lookup exception: {str(e)}")
             return None
 
-    # self-explanatory
 
     def get_match_history(self, puuid, count=100):
         url = f"https://{self.region}.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
@@ -147,7 +141,7 @@ class DataCollector:
             print(f"{timestamp()}   rank lookup exception: {str(e)}")
             return "UNRANKED", 0
 
-    # bread and butter: get match details
+    # get match details
 
     def get_match_details(self, match_id, player_rank_tier="UNRANKED", player_rank_division=0):
         try:
@@ -350,7 +344,7 @@ if __name__ == "__main__":
                 print(f"{timestamp()}   HELL TO THE NO! error: {str(e)}")
                 continue
         
-        # print something in the terminal
+        # summary
         if os.path.exists("match_data.csv"):
             df = pd.read_csv("match_data.csv")
             print(f"\n{timestamp()} === Collection Complete ===")

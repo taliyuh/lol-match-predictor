@@ -1,4 +1,4 @@
-# last file, hopefully short
+# charts comparing the trained models
 
 import os
 import json
@@ -12,7 +12,7 @@ from sklearn.metrics import accuracy_score, roc_auc_score
 sns.set_style("darkgrid")
 
 def extract_model_config(filename):
-    # for 100th time, get tier and queue
+    # get tier and queue from the file name
     # format: lol_predictor[_tier][_queue].json
     name = filename.replace('lol_predictor', '').replace('.json', '')
     
@@ -21,8 +21,6 @@ def extract_model_config(filename):
     
     parts = name.strip('_').split('_')
     
-    # probably could done some macro because why is it in every file
-    # but we are already like 2 weeks after deadline
     for part in parts:
         if part.lower() in ['low', 'mid', 'high', 'elite']:
             tier = part.upper()
@@ -34,7 +32,6 @@ def extract_model_config(filename):
 def load_model_performance(model_path):
     # load model and evaluate on corresponding test set
     try:
-        # --||--
         model = xgb.Booster()
         model.load_model(model_path)
         
@@ -60,7 +57,7 @@ def load_model_performance(model_path):
         X_test = pd.read_csv(f"{data_dir}/X_test.csv")
         y_test = pd.read_csv(f"{data_dir}/y_test.csv")['blue_team_win']
         
-        # prediction phase (i predict that we get 5 for this assignment :))
+        # predict
         dtest = xgb.DMatrix(X_test)
         y_pred_proba = model.predict(dtest)
         y_pred = (y_pred_proba > 0.5).astype(int)
@@ -86,7 +83,7 @@ def visualize_tier_comparison():
         print("[ERROR] models/ directory not found!")
         return
     
-    # collect the victoria secret models
+    # collect the saved models
     model_files = [f for f in os.listdir(models_dir) if f.endswith('.json') and f.startswith('lol_predictor')]
     
     print(f"found {len(model_files)} models")
@@ -151,7 +148,7 @@ def visualize_tier_comparison():
         print("saved: charts/model_accuracy_by_tier_soloq.png")
         plt.close()
     
-    # 2. accuracy by tier (both queues))
+    # 2. accuracy by tier (both queues)
     plt.figure(figsize=(12, 7))
     both_df = df[df['queue'] == 'Both'].copy()
     
@@ -219,7 +216,7 @@ def visualize_tier_comparison():
         print("saved: charts/model_soloq_vs_both.png")
         plt.close()
     
-    # 4. auc comparisment
+    # 4. auc comparison
     plt.figure(figsize=(14, 7))
     
     all_models = df.sort_values(['queue', 'tier'])
@@ -258,7 +255,7 @@ def visualize_tier_comparison():
     
     print("="*80)
     
-    # awards best models
+    # best models
     print("\n BEST MODELS:")
     best_acc = df.loc[df['accuracy'].idxmax()]
     best_auc = df.loc[df['auc'].idxmax()]
@@ -270,5 +267,3 @@ def visualize_tier_comparison():
 
 if __name__ == "__main__":
     visualize_tier_comparison()
-
-# ok was so not short

@@ -1,4 +1,4 @@
-# visualisation for nerds (sorry for inconsistency in writing visualiSe)
+# charts of the collected dataset
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -22,7 +22,7 @@ def fetch_champion_names():
         champ_url = f"https://ddragon.leagueoflegends.com/cdn/{latest_version}/data/en_US/champion.json"
         champ_data = requests.get(champ_url, timeout=10).json()
         
-        # actual mapping (bad input bad output)
+        # champion id -> name mapping
         id_to_name = {}
         for champ_name, champ_info in champ_data['data'].items():
             champ_id = int(champ_info['key'])
@@ -61,12 +61,12 @@ def visualize_rank_distribution(df):
     colors = plt.cm.viridis(np.linspace(0, 1, len(sorted_ranks)))
     bars = plt.bar(sorted_ranks, sorted_counts, color=colors)
     
-    plt.title('matcha distribution by player rank', fontsize=16, fontweight='bold') # labubu matcha
+    plt.title('matcha distribution by player rank', fontsize=16, fontweight='bold')
     plt.xlabel('rank', fontsize=12)
     plt.ylabel('number of matches', fontsize=12)
     plt.xticks(rotation=45)
     
-    # some chart generation
+    # chart
     for bar in bars:
         height = bar.get_height()
         plt.text(bar.get_x() + bar.get_width()/2., height,
@@ -78,7 +78,7 @@ def visualize_rank_distribution(df):
     plt.close()
 
 def visualize_win_rate_by_rank(df):
-    # win rate by rank, boring, wouldnt do it again
+    # win rate by rank
     plt.figure(figsize=(12, 6))
     
     rank_order = ['BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'EMERALD', 'DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER']
@@ -99,7 +99,7 @@ def visualize_win_rate_by_rank(df):
     plt.axhline(y=50, color='black', linestyle='--', linewidth=2, label='50% (balanced)')
     plt.title('blue team win rate by player rank', fontsize=16, fontweight='bold')
     plt.xlabel('rank', fontsize=12)
-    plt.ylabel('win rate (%)', fontsize=12) # of course its %
+    plt.ylabel('win rate (%)', fontsize=12)
     plt.xticks(rotation=45)
     plt.ylim(0, 100)
     plt.legend()
@@ -116,8 +116,8 @@ def visualize_win_rate_by_rank(df):
     plt.close()
 
 def visualize_champion_popularity(df):
-    # show most popular champions, idk why if i cannot show this during presentation, since nobody cares about it
-    # collect all champions from all matches (200k+ :)) )
+    # show most popular champions
+    # collect all champions from all matches
     all_champs = []
     for i in range(1, 6):
         all_champs.extend(df[f'blue_champ_{i}'].tolist())
@@ -135,7 +135,6 @@ def visualize_champion_popularity(df):
     plt.yticks(range(20), champ_labels)
     plt.xlabel('pick count', fontsize=12)
     plt.title('top 20 most popular champions', fontsize=16, fontweight='bold')
-    # where is my main taliyah???????????
     plt.gca().invert_yaxis()
     
     # graphing
@@ -148,7 +147,7 @@ def visualize_champion_popularity(df):
     plt.close()
 
 def visualize_class_distribution(df):
-    # champion class pie chart (i get hungry when i see word pie)
+    # champion class pie chart
     all_classes = []
     for i in range(1, 6):
         all_classes.extend(df[f'blue_class_{i}'].dropna().tolist())
@@ -156,7 +155,7 @@ def visualize_class_distribution(df):
     
     class_counts = Counter(all_classes)
     
-    # sort by cunt for better visualization
+    # sort by count for better visualization
     sorted_classes = sorted(class_counts.items(), key=lambda x: x[1], reverse=True)
     classes, counts = zip(*sorted_classes)
     
@@ -215,7 +214,7 @@ def visualize_champion_winrates(df):
             champ_stats[red_champ]['games'] += 1
             champ_stats[red_champ]['wins'] += (1 - blue_win)
     
-    # filter champions with at least 10 games (all should have 10+, since our dataset is splendid)
+    # filter champions with at least 10 games
     champ_winrates = []
     for champ_id, stats in champ_stats.items():
         if stats['games'] >= 10:
@@ -251,7 +250,7 @@ def visualize_champion_winrates(df):
     plt.close()
 
 def visualize_game_stats_distribution(df):
-    # some other statistics, only for the nerdiest nerds
+    # distributions of the game statistics
     fig, axes = plt.subplots(2, 3, figsize=(18, 12))
     
     stats = [
@@ -263,7 +262,7 @@ def visualize_game_stats_distribution(df):
         ('grub_diff_15', 'grub difference @ 15min', 'orange')
     ]
     
-    # differentials, copy paste from preprocessing.py
+    # differentials (same as in preprocessing.py)
     df['gold_diff_15'] = df['blue_gold_15'] - df['red_gold_15']
     df['kill_diff_15'] = df['blue_kills_15'] - df['red_kills_15']
     df['cs_diff_15'] = df['blue_cs_15'] - df['red_cs_15']
@@ -285,12 +284,11 @@ def visualize_game_stats_distribution(df):
     
     plt.tight_layout()
     plt.savefig('charts/game_stats_distribution.png', dpi=300, bbox_inches='tight')
-    # https://open.spotify.com/track/5N3hjp1WNayUPZrA8kJmJP, give us 5 for the assigment
     print("saved: charts/game_stats_distribution.png")
     plt.close()
 
 def visualize_queue_distribution(df):
-    # soloq vs flexq p-word chart
+    # soloq vs flexq pie chart
     queue_counts = df['queue_id'].value_counts()
     
     plt.figure(figsize=(8, 8))
@@ -307,7 +305,7 @@ def visualize_queue_distribution(df):
     plt.close()
 
 def visualize_early_lead_vs_outcome(df):
-    # how gold affect win rate (proves that money indeed brings happiness)
+    # how gold affects the win rate
     df['gold_diff_15'] = df['blue_gold_15'] - df['red_gold_15']
     
     plt.figure(figsize=(12, 7))
@@ -332,7 +330,7 @@ def visualize_early_lead_vs_outcome(df):
     plt.close()
 
 def generate_summary_stats(df):
-    # give some stats and go home
+    # print summary statistics
     print("\n" + "="*60)
     print("DATASET SUMMARY")
     print("="*60)

@@ -96,7 +96,6 @@ if __name__ == "__main__":
         success, acc, auc = run_model_training(tier=tier, queue=None)
         results.append((f"{tier.upper()}_ALL", success, acc, auc))
     
-    # yeah that's all
     end_time = datetime.now()
     duration = end_time - start_time
     

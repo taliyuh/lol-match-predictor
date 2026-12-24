@@ -1,4 +1,4 @@
-# the same as multi_models.py but for preprocessing.py, so it's completly different
+# runs preprocessing.py for multiple rank and queue configurations
 
 import subprocess
 import sys

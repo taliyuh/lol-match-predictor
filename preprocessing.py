@@ -61,7 +61,7 @@ class MatchPreprocessor:
                         df[f'{team}_class_{i}'] == cls for i in range(1, 6)
                     )
 
-        # early game impact score (weighted) based on my personal experience
+        # early game impact score (weighted by hand)
         df['early_impact_score'] = (
             df['gold_diff_15'] * 0.7 + 
             df['tower_diff_15'] * 1.0 + 
@@ -102,7 +102,6 @@ class MatchPreprocessor:
 
     def split_and_save(self, X, y):
         # split into train and test sets
-        # good model because we have separate train and test sets and not everyone has that
         X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=0.2, random_state=42, stratify=y
         )
@@ -122,7 +121,7 @@ if __name__ == "__main__":
     
     processor = MatchPreprocessor()
     
-    # loading our glorious data (it took ages to collect)
+    # load the match data
     df = processor.load_data("match_data.csv")
     
     # filtering based on command line args
@@ -173,7 +172,7 @@ if __name__ == "__main__":
     if not config_name:
         config_name = "all"
     
-    # ssave data there
+    # save the splits
     config_dir = f"data/{config_name}"
     os.makedirs(config_dir, exist_ok=True)
     
