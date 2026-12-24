@@ -45,11 +45,11 @@ def run_model_training(tier=None, queue=None):
         accuracy = float(accuracy_match.group(1)) if accuracy_match else None
         auc = float(auc_match.group(1)) if auc_match else None
         
-        print(f"succesfully trained: {config.strip()}")
+        print(f"trained: {config.strip()}")
         return True, accuracy, auc
     except subprocess.CalledProcessError as e:
-        print(f"unsuccesfully untrained: {config.strip()}")
-        print(f"ay carambua. your error for today is: {e}")
+        print(f"training failed: {config.strip()}")
+        print(f"error: {e}")
         return False, None, None
     except Exception as e:
         print(f"error training {config.strip()}: {e}")
@@ -64,13 +64,13 @@ if __name__ == "__main__":
     print("="*70)
     print("MULTI-MODEL TRAINING (TIERED)")
     print("="*70)
-    print(f"time.is: {start_time.strftime('%Y-%m-%d %H:%M:%S')}")
-    print("\nour program for today is:")
+    print(f"started: {start_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    print("\nplan:")
     print("  1. all ranks, both queues")
     print("  2. all ranks, soloq only")
     print(f"  3. each tier individually, soloq only (4 models)")
     print(f"  4. each tier individually, both queues (4 models)")
-    print(f"\nyour total is: 10 models (reduced from 20!)")
+    print(f"\ntotal: 10 models")
     print("="*70)
     
     results = []
@@ -104,7 +104,7 @@ if __name__ == "__main__":
     print("="*70)
     print(f"started:  {start_time.strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"finished: {end_time.strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"wasted energy for: {duration}")
+    print(f"duration: {duration}")
     print(f"\nresults:")
     
     successful = sum(1 for _, success, _, _ in results if success)
@@ -118,7 +118,7 @@ if __name__ == "__main__":
     print("="*70)
     
     if successful == total:
-        print("\nsuprisingly, all models trained successfully!")
+        print("\nall models trained successfully!")
         
         # print detailed performance table
         print("\n" + "="*70)
@@ -134,6 +134,6 @@ if __name__ == "__main__":
                 print(f"{config:<20} {'N/A':>10} {'N/A':>10}")
         
         print("="*70)
-        print("\nplease proceed to visualize_models.py now")
+        print("\nnext: visualize_models.py")
     else:
-        print(f"\n {total - successful} model(s) flopped")
+        print(f"\n {total - successful} model(s) failed")

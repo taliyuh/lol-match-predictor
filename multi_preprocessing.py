@@ -32,10 +32,10 @@ def run_preprocessing(tier=None, queue=None):
     
     try:
         subprocess.run(cmd, check=True, capture_output=True, text=True)
-        print(f"success! {config.strip()}")
+        print(f"done: {config.strip()}")
         return True
     except subprocess.CalledProcessError as e:
-        print(f"unsuccess! failed: {config.strip()}")
+        print(f"failed: {config.strip()}")
         return False
 
 if __name__ == "__main__":

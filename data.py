@@ -92,10 +92,10 @@ class DataCollector:
                 return res.json().get('puuid')
             else:
                 if res.status_code != 429:
-                    print(f"{timestamp()}   HELL TO THE NO! puuid lookup failed with status {res.status_code}")
+                    print(f"{timestamp()}   puuid lookup failed with status {res.status_code}")
                 return None
         except Exception as e:
-            print(f"{timestamp()}   HELL TO THE NO! puuid lookup exception: {str(e)}")
+            print(f"{timestamp()}   puuid lookup exception: {str(e)}")
             return None
 
 
@@ -151,7 +151,7 @@ class DataCollector:
             
             if res.status_code == 429:
                 wait = int(res.headers.get("Retry-After", 5))
-                print(f"{timestamp()} [WARNING] I AM A VERY LARGE WOMAN! rate limit exceeded - waiting {wait}s...")
+                print(f"{timestamp()} [WARNING] rate limit exceeded - waiting {wait}s...")
                 time.sleep(wait)
                 return None
             
@@ -167,7 +167,7 @@ class DataCollector:
             
             if t_res.status_code == 429:
                 wait = int(t_res.headers.get("Retry-After", 5))
-                print(f"{timestamp()} [WARNING] I AM A VERY LARGE WOMAN! rate limit exceeded - waiting {wait}s...")
+                print(f"{timestamp()} [WARNING] rate limit exceeded - waiting {wait}s...")
                 time.sleep(wait)
                 return None
             
@@ -271,7 +271,7 @@ if __name__ == "__main__":
         from players import all_players
         
         if not all_players:
-            print(f"{timestamp()} NORBIT! add some players to players.py first")
+            print(f"{timestamp()} no players found, add some players to players.py first")
             exit()
         
         print(f"{timestamp()} loaded {len(all_players)} players")
@@ -303,7 +303,7 @@ if __name__ == "__main__":
                 puuid = collector.resolve_riot_id(name, tag)
                 
                 if not puuid:
-                    print(f"{timestamp()}   i'm Rasputia Latimore-Rice and i could not resolve that puuid")
+                    print(f"{timestamp()}   could not resolve that puuid")
                     continue
                 
                 # get rank
@@ -341,7 +341,7 @@ if __name__ == "__main__":
                     f.write(f"{player_tag}\n")
                 
             except Exception as e:
-                print(f"{timestamp()}   HELL TO THE NO! error: {str(e)}")
+                print(f"{timestamp()}   error: {str(e)}")
                 continue
         
         # summary
@@ -352,5 +352,5 @@ if __name__ == "__main__":
             print(f"{timestamp()} Players processed: {len(processed_players)}")
         
     except ImportError:
-        print(f"{timestamp()} HOW YOU DOIN? bad because could not import from players.py")
+        print(f"{timestamp()} could not import from players.py")
         exit()

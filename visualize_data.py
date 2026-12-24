@@ -28,7 +28,7 @@ def fetch_champion_names():
             champ_id = int(champ_info['key'])
             id_to_name[champ_id] = champ_info['name']
         
-        print(f"loaded {len(id_to_name)} champion names from DarkWeb")
+        print(f"loaded {len(id_to_name)} champion names")
         return id_to_name
     except Exception as e:
         print(f"failed to load champion names: {e}")
@@ -61,7 +61,7 @@ def visualize_rank_distribution(df):
     colors = plt.cm.viridis(np.linspace(0, 1, len(sorted_ranks)))
     bars = plt.bar(sorted_ranks, sorted_counts, color=colors)
     
-    plt.title('matcha distribution by player rank', fontsize=16, fontweight='bold')
+    plt.title('match distribution by player rank', fontsize=16, fontweight='bold')
     plt.xlabel('rank', fontsize=12)
     plt.ylabel('number of matches', fontsize=12)
     plt.xticks(rotation=45)
