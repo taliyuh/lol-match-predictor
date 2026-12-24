@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Riot API, first 15 minutes of each match, 22 features, XGBoost with randomised search, win probability">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="250" rx="16" fill="#12151b"/>
+<rect x="22" y="50" width="204" height="150" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="124.0" y="95.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >RIOT API</text>
+<text x="124.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >22 175 matches</text>
+<text x="124.0" y="143.0" font-size="15" fill="#a3acb9" text-anchor="middle" >374 players,</text>
+<text x="124.0" y="164.0" font-size="15" fill="#a3acb9" text-anchor="middle" >17.5 h of requests</text>
+<rect x="260" y="50" width="204" height="150" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="362.0" y="95.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >MINUTE 15</text>
+<text x="362.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Freeze the game</text>
+<text x="362.0" y="143.0" font-size="15" fill="#a3acb9" text-anchor="middle" >gold, experience, kills,</text>
+<text x="362.0" y="164.0" font-size="15" fill="#a3acb9" text-anchor="middle" >dragons, towers, grubs</text>
+<path d="M226 125H256" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="498" y="50" width="204" height="150" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="600.0" y="95.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >FEATURES</text>
+<text x="600.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Blue minus red</text>
+<text x="600.0" y="143.0" font-size="15" fill="#a3acb9" text-anchor="middle" >22 numbers: leads, rank,</text>
+<text x="600.0" y="164.0" font-size="15" fill="#a3acb9" text-anchor="middle" >queue, champion classes</text>
+<path d="M464 125H494" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="736" y="50" width="204" height="150" rx="12" fill="#18305c" stroke="#4285ff" stroke-width="2"/>
+<text x="838.0" y="95.0" font-size="13" fill="#9cc0ff" text-anchor="middle" font-weight="700" >XGBOOST</text>
+<text x="838.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >10 models</text>
+<text x="838.0" y="143.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >random search,</text>
+<text x="838.0" y="164.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >by skill tier and queue</text>
+<path d="M702 125H732" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="974" y="50" width="204" height="150" rx="12" fill="#133329" stroke="#1fa27a" stroke-width="2"/>
+<text x="1076.0" y="95.0" font-size="13" fill="#7fdcbc" text-anchor="middle" font-weight="700" >OUTPUT</text>
+<text x="1076.0" y="121.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >P(blue wins)</text>
+<text x="1076.0" y="143.0" font-size="15" fill="#cdeee2" text-anchor="middle" >from the first</text>
+<text x="1076.0" y="164.0" font-size="15" fill="#cdeee2" text-anchor="middle" >15 minutes</text>
+<path d="M940 125H970" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+</svg>

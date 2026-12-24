@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="22 175 matches collected through the Riot API; 74.5 % accuracy on 3 697 matches the model was not fitted on; 0.83 ROC AUC, from the first 15 minutes only; ≈ 800 gold is what one dragon is worth to the model">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="150" rx="16" fill="#12151b"/>
+<text x="150.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >22 175</text>
+<text x="150.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >matches collected through</text>
+<text x="150.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >the Riot API</text>
+<text x="450.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >74.5 %</text>
+<text x="450.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >accuracy on 3 697 matches</text>
+<text x="450.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >the model was not fitted on</text>
+<path d="M300 34V116" stroke="#3a424f" stroke-width="1.5"/>
+<text x="750.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >0.83</text>
+<text x="750.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >ROC AUC, from the first</text>
+<text x="750.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >15 minutes only</text>
+<path d="M600 34V116" stroke="#3a424f" stroke-width="1.5"/>
+<text x="1050.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >≈ 800 gold</text>
+<text x="1050.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >is what one dragon</text>
+<text x="1050.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >is worth to the model</text>
+<path d="M900 34V116" stroke="#3a424f" stroke-width="1.5"/>
+</svg>

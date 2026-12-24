@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Accuracy by skill tier. Solo queue only: low 74.9, mid 78.3, high 77.5, elite 75.0, all 75.1. Both queues: low 77.2, mid 74.1, high 75.5, elite 74.5, all 74.5.">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="390" rx="16" fill="#12151b"/>
+<text x="40.0" y="46.0" font-size="20" fill="#f2f4f7" text-anchor="start" font-weight="700" >Accuracy by skill tier</text>
+<rect x="800.0" y="35.0" width="12.0" height="12.0" rx="3" fill="#3b7cf0" />
+<text x="820.0" y="46.0" font-size="15" fill="#a3acb9" text-anchor="start" >solo queue only</text>
+<rect x="954.0" y="35.0" width="12.0" height="12.0" rx="3" fill="#d9772b" />
+<text x="974.0" y="46.0" font-size="15" fill="#a3acb9" text-anchor="start" >solo and flex</text>
+<path d="M90.0 330.0L1165.0 330.0" stroke="#3a424f" stroke-width="1"/>
+<text x="80.0" y="335.0" font-size="14" fill="#a3acb9" text-anchor="end" >70 %</text>
+<path d="M90.0 280.0L1165.0 280.0" stroke="#3a424f" stroke-width="1"/>
+<text x="80.0" y="285.0" font-size="14" fill="#a3acb9" text-anchor="end" >72 %</text>
+<path d="M90.0 230.0L1165.0 230.0" stroke="#3a424f" stroke-width="1"/>
+<text x="80.0" y="235.0" font-size="14" fill="#a3acb9" text-anchor="end" >74 %</text>
+<path d="M90.0 180.0L1165.0 180.0" stroke="#3a424f" stroke-width="1"/>
+<text x="80.0" y="185.0" font-size="14" fill="#a3acb9" text-anchor="end" >76 %</text>
+<path d="M90.0 130.0L1165.0 130.0" stroke="#3a424f" stroke-width="1"/>
+<text x="80.0" y="135.0" font-size="14" fill="#a3acb9" text-anchor="end" >78 %</text>
+<path d="M90.0 80.0L1165.0 80.0" stroke="#3a424f" stroke-width="1"/>
+<text x="80.0" y="85.0" font-size="14" fill="#a3acb9" text-anchor="end" >80 %</text>
+<path d="M200.0 202.5L200.0 217.5" stroke="#5b6472" stroke-width="2"/>
+<circle cx="200.0" cy="217.5" r="8" fill="#d9772b" stroke="#12151b" stroke-width="2"/>
+<circle cx="200.0" cy="202.5" r="8" fill="#3b7cf0" stroke="#12151b" stroke-width="2"/>
+<text x="216.0" y="207.5" font-size="15" fill="#f2f4f7" text-anchor="start" font-weight="700" >75.1</text>
+<text x="200.0" y="354.0" font-size="16" fill="#f2f4f7" text-anchor="middle" font-weight="700" >All</text>
+<text x="200.0" y="374.0" font-size="13" fill="#a3acb9" text-anchor="middle" ></text>
+<path d="M415.0 207.5L415.0 150.0" stroke="#5b6472" stroke-width="2"/>
+<circle cx="415.0" cy="150.0" r="8" fill="#d9772b" stroke="#12151b" stroke-width="2"/>
+<circle cx="415.0" cy="207.5" r="8" fill="#3b7cf0" stroke="#12151b" stroke-width="2"/>
+<text x="431.0" y="212.5" font-size="15" fill="#f2f4f7" text-anchor="start" font-weight="700" >74.9</text>
+<text x="431.0" y="155.0" font-size="15" fill="#a3acb9" text-anchor="start" >77.2</text>
+<text x="415.0" y="354.0" font-size="16" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Low</text>
+<text x="415.0" y="374.0" font-size="13" fill="#a3acb9" text-anchor="middle" >Bronze, Silver</text>
+<path d="M630.0 122.5L630.0 227.5" stroke="#5b6472" stroke-width="2"/>
+<circle cx="630.0" cy="227.5" r="8" fill="#d9772b" stroke="#12151b" stroke-width="2"/>
+<circle cx="630.0" cy="122.5" r="8" fill="#3b7cf0" stroke="#12151b" stroke-width="2"/>
+<text x="646.0" y="127.5" font-size="15" fill="#f2f4f7" text-anchor="start" font-weight="700" >78.3</text>
+<text x="646.0" y="232.5" font-size="15" fill="#a3acb9" text-anchor="start" >74.1</text>
+<text x="630.0" y="354.0" font-size="16" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Mid</text>
+<text x="630.0" y="374.0" font-size="13" fill="#a3acb9" text-anchor="middle" >Gold, Platinum</text>
+<path d="M845.0 142.5L845.0 192.5" stroke="#5b6472" stroke-width="2"/>
+<circle cx="845.0" cy="192.5" r="8" fill="#d9772b" stroke="#12151b" stroke-width="2"/>
+<circle cx="845.0" cy="142.5" r="8" fill="#3b7cf0" stroke="#12151b" stroke-width="2"/>
+<text x="861.0" y="147.5" font-size="15" fill="#f2f4f7" text-anchor="start" font-weight="700" >77.5</text>
+<text x="861.0" y="197.5" font-size="15" fill="#a3acb9" text-anchor="start" >75.5</text>
+<text x="845.0" y="354.0" font-size="16" fill="#f2f4f7" text-anchor="middle" font-weight="700" >High</text>
+<text x="845.0" y="374.0" font-size="13" fill="#a3acb9" text-anchor="middle" >Emerald, Diamond</text>
+<path d="M1060.0 205.0L1060.0 217.5" stroke="#5b6472" stroke-width="2"/>
+<circle cx="1060.0" cy="217.5" r="8" fill="#d9772b" stroke="#12151b" stroke-width="2"/>
+<circle cx="1060.0" cy="205.0" r="8" fill="#3b7cf0" stroke="#12151b" stroke-width="2"/>
+<text x="1076.0" y="210.0" font-size="15" fill="#f2f4f7" text-anchor="start" font-weight="700" >75.0</text>
+<text x="1060.0" y="354.0" font-size="16" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Elite</text>
+<text x="1060.0" y="374.0" font-size="13" fill="#a3acb9" text-anchor="middle" >Master and up</text>
+</svg>
