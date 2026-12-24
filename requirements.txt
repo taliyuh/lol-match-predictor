@@ -10,3 +10,5 @@ streamlit==1.31.0
 plotly==5.18.0
 shap==0.44.0
 riotwatcher==3.2.5
+matplotlib==3.8.2
+seaborn==0.13.2
