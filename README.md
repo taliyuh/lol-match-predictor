@@ -4,62 +4,72 @@
 
 **Fifteen minutes into a League of Legends match, who is going to win?**
 
-[![Model](https://img.shields.io/badge/Model-XGBoost-1F6FEB)](https://xgboost.ai/)
-[![Data](https://img.shields.io/badge/Data-Riot_API-D32936)](https://developer.riotgames.com/)
-[![Language](https://img.shields.io/badge/Python-3-3776AB)](https://www.python.org/)
-[![Report](https://img.shields.io/badge/Report-PDF-D9772B)](docs/lolai.pdf)
+[![Model XGBoost](https://img.shields.io/badge/Model-XGBoost-4e6184?style=flat-square&labelColor=1f2328)](https://xgboost.ai/)
+[![Data Riot API](https://img.shields.io/badge/Data-Riot_API-4e6184?style=flat-square&labelColor=1f2328)](https://developer.riotgames.com/)
+[![Python 3](https://img.shields.io/badge/Python-3-4e6184?style=flat-square&labelColor=1f2328)](https://www.python.org/)
+[![Report PDF](https://img.shields.io/badge/Report-PDF-4e6184?style=flat-square&labelColor=1f2328)](docs/lolai.pdf)
 
-<img src="docs/media/hero.webp" width="100%" alt="A map of the predicted win probability over gold lead and experience lead. The boundary between winning and losing shifts as one team takes dragons">
-
-*What the trained model believes: gold lead against experience lead. The border moves when a team takes dragons.*
+[How it works](#how-it-works) · [Results](#results) · [What it learned](#what-it-learned) · [Limits](#limits) · [Quick start](#quick-start)
 
 </div>
 
-We collected **22 175 ranked matches**, froze each one at minute 15, and trained a model on what the scoreboard says at that moment.
-It is right about **three times out of four**.
-
-<img src="docs/media/numbers.svg" width="100%" alt="22 175 matches collected through the Riot API; 74.5 % accuracy on 3 697 matches the model was not fitted on; 0.83 ROC AUC, from the first 15 minutes only; ≈ 800 gold is what one dragon is worth to the model">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero-dark.webp">
+  <img src="docs/media/hero-light.webp" width="100%" alt="A map of the predicted chance of winning over gold lead and experience lead. The line between winning and losing moves as blue takes or loses dragons">
+</picture>
 
 <div align="center">
 
-[How it works](#how-it-works) · [Does it work?](#does-it-work) · [What it learned](#what-it-learned) · [Limits](#limits) · [Quick start](#quick-start)
+*What the trained model believes. The line of an even game moves when a team takes dragons.*
 
 </div>
+
+We collected **22,175 ranked matches**, froze each one at minute 15, and trained a model on what the scoreboard says at that moment.
+It is right about **three times out of four**.
 
 ---
 
 ## How it works
 
-<img src="docs/media/how-it-works.svg" width="100%" alt="Riot API, first 15 minutes of each match, 22 features, XGBoost with randomised search, win probability">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/system-dark.svg">
+  <img src="docs/media/system-light.svg" width="100%" alt="Block diagram. The Riot API gives the timeline of each match. The state at minute 15 is split into the totals of the blue and the red team, which are subtracted. The leads, together with rank, queue and champion classes, go into XGBoost, which returns the probability that blue wins.">
+</picture>
 
 Nearly every number is a **difference between the teams**, so the model learns what a lead is worth and not how a typical score looks.
 
 ---
 
-## Does it work?
+## Results
 
 |  | Blue predicted | Red predicted |
 |---|---|---|
-| **Blue won** | **1 337** | 489 |
-| **Red won** | 453 | **1 418** |
+| **Blue won** | **1,337** | 489 |
+| **Red won** | 453 | **1,418** |
 
-Accuracy 74.5 %, ROC AUC 0.83 on 3 697 matches. The mistakes are balanced: it does not simply favour one side.
+Accuracy 74.5%, ROC AUC 0.83 on 3,697 matches. The mistakes are balanced: it does not simply favour one side.
 
 ### Is it easier for good players or bad ones?
 
-<img src="docs/media/tiers.svg" width="100%" alt="Accuracy by skill tier. Solo queue only: low 74.9, mid 78.3, high 77.5, elite 75.0, all 75.1. Both queues: low 77.2, mid 74.1, high 75.5, elite 74.5, all 74.5.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/tiers-dark.svg">
+  <img src="docs/media/tiers-light.svg" width="100%" alt="Accuracy by tier. Solo queue only: all 75.1, low 74.9, mid 78.3, high 77.5, elite 75.0. Solo and flex: all 74.5, low 77.2, mid 74.1, high 75.5, elite 74.5.">
+</picture>
 
-**Solo queue in the middle tiers is the most predictable**: 78.3 %. Mixing in flex queue makes most tiers harder, but helps in the lowest one.
+**Solo queue in the middle tiers is the most predictable**, at 78.3%. Adding flex queue makes most tiers harder, but helps in the lowest one.
 
 ---
 
 ## What it learned
 
-<img src="docs/media/importance.svg" width="100%" alt="Feature importance by gain: early impact score 131, gold 37, dragons 19, experience 12, grubs 10, cs 9, towers 7">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/importance-dark.svg">
+  <img src="docs/media/importance-light.svg" width="100%" alt="Feature importance, average gain per split: early impact score 131, gold lead 37, dragon lead 19, experience lead 12, grub lead 10, creep score lead 9, red assassins 8, blue assassins 7, tower lead 7.">
+</picture>
 
 - **Gold and experience decide most of it.** The “early impact score” on top is almost exactly 0.7 × gold + 0.4 × experience.
-- **One dragon is worth about 700–900 gold.** That is how far one dragon moves the 50/50 line, and two move it by about 1 700–2 000.
-- **Dragons can turn a losing game.** A team that is 1 000 gold and 800 experience behind wins a little under 40 % of the time. With two dragons more than the enemy, it becomes the favourite: 54 %.
+- **One dragon is worth about 700–900 gold.** That is how far one dragon moves the 50/50 line, and two move it by about 1,700–2,000.
+- **Dragons can turn a losing game.** A team that is 1,000 gold and 800 experience behind wins a little under 40% of the time. With two dragons more than the enemy, it becomes the favourite: 54%.
 
 These are the model's beliefs, taken from the trained trees. They describe what goes together, not what causes a win.
 
@@ -145,6 +155,6 @@ Made by Bartłomiej Hryniewski and Kamila Kiełb. Not endorsed by Riot Games.
 <div align="center">
 
 **More of my work**<br>
-[drone-control](https://github.com/taliyuh/drone-control) · [semantic-grasp-sort](https://github.com/taliyuh/semantic-grasp-sort) · [moveit-servo-pose-tracking](https://github.com/taliyuh/moveit-servo-pose-tracking) · [tiago-collision-prediction](https://github.com/taliyuh/tiago-collision-prediction) · [swarm-herding-drone](https://github.com/taliyuh/swarm-herding-drone) · [ecg-signal-analyser](https://github.com/taliyuh/ecg-signal-analyser)
+[drone-control](https://github.com/taliyuh/drone-control) · [precise-manipulation](https://github.com/taliyuh/precise-manipulation) · [semantic-grasp-sort](https://github.com/taliyuh/semantic-grasp-sort) · [moveit-servo-pose-tracking](https://github.com/taliyuh/moveit-servo-pose-tracking) · [tiago-collision-prediction](https://github.com/taliyuh/tiago-collision-prediction) · [swarm-herding-drone](https://github.com/taliyuh/swarm-herding-drone) · [ecg-signal-analyser](https://github.com/taliyuh/ecg-signal-analyser)
 
 </div>
