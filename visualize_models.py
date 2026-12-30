@@ -108,7 +108,7 @@ def visualize_tier_comparison():
             })
     
     if not results:
-        print("no valid results to visualize!")
+        print("no valid results to visualise!")
         return
     
     df = pd.DataFrame(results)
@@ -137,7 +137,7 @@ def visualize_tier_comparison():
         plt.legend()
         plt.grid(True, alpha=0.3, axis='y')
         
-        # labeling
+        # labelling
         for bar in bars:
             height = bar.get_height()
             plt.text(bar.get_x() + bar.get_width()/2., height,
@@ -243,7 +243,7 @@ def visualize_tier_comparison():
     print("saved: charts/model_auc_comparison.png")
     plt.close()
     
-    # 5. summarization table
+    # 5. summarisation table
     print("\n" + "="*80)
     print("MODEL PERFORMANCE SUMMARY")
     print("="*80)
@@ -263,7 +263,7 @@ def visualize_tier_comparison():
     print(f"  highest accuracy: {best_acc['tier']} ({best_acc['queue']}) - {best_acc['accuracy']:.2f}%")
     print(f"  highest auc:      {best_auc['tier']} ({best_auc['queue']}) - {best_auc['auc']:.3f}")
     
-    print("\n all visualizations saved to charts/")
+    print("\n all visualisations saved to charts/")
 
 if __name__ == "__main__":
     visualize_tier_comparison()

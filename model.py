@@ -1,5 +1,5 @@
 # training and using the model
-# parameters are set manually or tuned with a randomized search
+# parameters are set manually or tuned with a randomised search
 
 import xgboost as xgb
 import pandas as pd
@@ -87,7 +87,7 @@ class LoLPredictor:
     
     def _tune_hyperparameters(self, X_train, y_train):
         # autotune
-        print("looking for best parameters using randomized search. sit back and relax for 5-10 minutes")
+        print("looking for best parameters using randomised search. sit back and relax for 5-10 minutes")
         
         # parameters to be considered
         param_dist = {
@@ -109,7 +109,7 @@ class LoLPredictor:
             device='cpu'
         )
         
-        # randomized search
+        # randomised search
         random_search = RandomizedSearchCV(
             xgb_model,
             param_distributions=param_dist,
@@ -216,7 +216,7 @@ if __name__ == "__main__":
     
     predictor = LoLPredictor()
     
-    # auto_tune=True runs the randomized search first (5-10 minutes)
+    # auto_tune=True runs the randomised search first (5-10 minutes)
     predictor.train(
         X_train, y_train, X_test, y_test, 
         X_train.columns.tolist(),

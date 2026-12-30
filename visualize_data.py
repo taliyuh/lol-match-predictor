@@ -155,7 +155,7 @@ def visualize_class_distribution(df):
     
     class_counts = Counter(all_classes)
     
-    # sort by count for better visualization
+    # sort by count for better visualisation
     sorted_classes = sorted(class_counts.items(), key=lambda x: x[1], reverse=True)
     classes, counts = zip(*sorted_classes)
     
@@ -357,7 +357,7 @@ if __name__ == "__main__":
     print("loading data...")
     df = load_data()
     
-    print("\ngenerating visualizations...")
+    print("\ngenerating visualisations...")
     generate_summary_stats(df)
     
     visualize_rank_distribution(df)
@@ -369,7 +369,7 @@ if __name__ == "__main__":
     visualize_game_stats_distribution(df)
     visualize_early_lead_vs_outcome(df)
     
-    print("\nall visualizations generated successfully!")
+    print("\nall visualisations generated successfully!")
     print("generated files:")
     print("  - rank_distribution.png")
     print("  - winrate_by_rank.png")
